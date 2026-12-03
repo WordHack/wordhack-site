@@ -37,13 +37,13 @@
       background-color: var(--bg-dark);
       color: var(--text-main);
       line-height: 1.5;
-      padding-bottom: 96px;
+      padding-bottom: 16px;
     }
 
     .container {
       max-width: 760px;
       margin: 0 auto;
-      padding: 0 16px 16px 16px;
+      padding: 0 16px;
     }
 
     .btn-icon-inline {
@@ -53,18 +53,17 @@
       flex-shrink: 0;
     }
 
-    /* Нижняя панель управления: ВВЕРХ / ВНИЗ и ОСТАНОВИТЬ ЗВУК (удобно и на телефоне, и на ПК) */
+    /* Нижняя панель управления: идёт сразу после контента и прилипает к низу при прокрутке */
     .bottom-control-bar {
-      position: fixed;
-      left: 0;
-      right: 0;
+      position: sticky;
       bottom: 0;
       z-index: 9999;
+      margin-top: 14px;
       background: rgba(11, 17, 32, 0.96);
       backdrop-filter: blur(8px);
       border-top: 1px solid rgba(125, 211, 252, 0.25);
       box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.45);
-      padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+      padding: 10px 0 calc(10px + env(safe-area-inset-bottom));
     }
 
     .bottom-control-inner {
@@ -972,21 +971,22 @@
       </div>
     </div>
   </div>
-</div>
 
-<!-- НИЖНЯЯ ПАНЕЛЬ УПРАВЛЕНИЯ: ВНИЗ / НАВЕРХ + ОСТАНОВИТЬ ЗВУК -->
-<div class="bottom-control-bar">
-  <div class="bottom-control-inner" id="bottom-control-inner">
-    <button class="bottom-scroll-btn" id="scroll-toggle-btn" onclick="toggleScrollPosition()" title="Перейти вниз / наверх страницы">
-      <span id="scroll-toggle-icon" class="btn-icon-inline">
-        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"></line><polyline points="19 12 12 19 5 12"></polyline></svg>
-      </span>
-      <span id="scroll-toggle-text">Вниз</span>
-    </button>
-    <button class="bottom-stop-btn" onclick="stopAudio()" title="Остановить звук">
-      Остановить звук
-    </button>
+  <!-- НИЖНЯЯ ПАНЕЛЬ УПРАВЛЕНИЯ: ВНИЗ / НАВЕРХ + ОСТАНОВИТЬ ЗВУК -->
+  <div class="bottom-control-bar">
+    <div class="bottom-control-inner" id="bottom-control-inner">
+      <button class="bottom-scroll-btn" id="scroll-toggle-btn" onclick="toggleScrollPosition()" title="Перейти вниз / наверх страницы">
+        <span id="scroll-toggle-icon" class="btn-icon-inline">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"></line><polyline points="19 12 12 19 5 12"></polyline></svg>
+        </span>
+        <span id="scroll-toggle-text">Вниз</span>
+      </button>
+      <button class="bottom-stop-btn" onclick="stopAudio()" title="Остановить звук">
+        Остановить звук
+      </button>
+    </div>
   </div>
+
 </div>
 
 <script>
