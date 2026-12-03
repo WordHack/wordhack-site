@@ -892,6 +892,7 @@
 
       <div class="quiz-audio-actions">
         <button class="btn-audio secondary" id="btn-quiz-question" onclick="playQuizOnlyQuestion(this)">🔊 Озвучить вопрос</button>
+        <button class="btn-audio secondary" id="btn-quiz-hint" onclick="playQuizOnlyHint(this)">🔊 Озвучить подсказку</button>
         <button class="btn-audio secondary" id="btn-quiz-opts" onclick="playQuizOnlyOptions(this)">🔊 Озвучить только ответы</button>
         <button class="btn-audio secondary" id="btn-quiz-all" onclick="playQuizEverything(this)">🎧 Озвучить всё</button>
       </div>
@@ -2167,7 +2168,13 @@
 
     document.getElementById("q-sentence").innerHTML = getHighlightedSentenceHTML(item);
     document.getElementById("q-translation").textContent = `${item.quizRu} (${item.meaning})`;
-    document.getElementById("q-hint").innerHTML = `💡 <b>Подсказка-образ:</b> ${item.mnemonic.replace(/\([a-zA-Z]+\)/g, "")}`;
+    document.getElementById("q-hint").innerHTML = `
+      <div class="step-header">
+        <span class="step-label warn">💡 Подсказка-образ</span>
+        <button class="btn-mini-audio" onclick="playQuizOnlyHint(this)">🔊 Озвучить</button>
+      </div>
+      <div>${item.mnemonic.replace(/\s*\([a-zA-Z]+\)/g, "")}</div>
+    `;
 
     document.getElementById("q-prev").disabled = (quizIndex === 0);
 
@@ -2213,6 +2220,16 @@
       { text: item.quizRu, lang: "ru-RU" }
     ];
     playSequence(segments, btn);
+  }
+
+  function playQuizOnlyHint(btn) {
+    const item = quizItems[quizIndex];
+    if (!item) return;
+
+    playSequence(
+      buildRussianMnemonicSegments("Подсказка-образ:", item.mnemonic, 20),
+      btn
+    );
   }
 
   function playQuizOnlyOptions(btn) {
