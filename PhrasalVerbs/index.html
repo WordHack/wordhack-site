@@ -37,7 +37,7 @@
       background-color: var(--bg-dark);
       color: var(--text-main);
       line-height: 1.5;
-      padding-bottom: 90px;
+      padding-bottom: 96px;
     }
 
     .container {
@@ -46,62 +46,76 @@
       padding: 0 16px 16px 16px;
     }
 
-    /* Плавающая боковая панель справа: ВВЕРХ / ВНИЗ и ОСТАНОВИТЬ ЗВУК */
-    .floating-side-controls {
-      position: fixed;
-      right: 14px;
-      top: 50%;
-      transform: translateY(-50%);
-      z-index: 9999;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      pointer-events: auto;
+    .btn-icon-inline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
     }
 
-    .floating-up-btn,
-    .floating-stop-btn {
+    /* Нижняя панель управления: ВВЕРХ / ВНИЗ и ОСТАНОВИТЬ ЗВУК (удобно и на телефоне, и на ПК) */
+    .bottom-control-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 9999;
+      background: rgba(11, 17, 32, 0.96);
+      backdrop-filter: blur(8px);
+      border-top: 1px solid rgba(125, 211, 252, 0.25);
+      box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.45);
+      padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+    }
+
+    .bottom-control-inner {
+      max-width: 728px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .bottom-control-inner.single-btn {
+      grid-template-columns: 1fr;
+    }
+
+    .bottom-scroll-btn,
+    .bottom-stop-btn {
       color: #ffffff;
-      border: 3px solid #ffffff;
-      padding: 12px 10px;
-      border-radius: 16px;
-      font-size: 0.82rem;
+      border: 2px solid transparent;
+      padding: 11px 14px;
+      border-radius: 12px;
+      font-size: 0.92rem;
       font-weight: 800;
       cursor: pointer;
       display: flex;
-      flex-direction: column;
       align-items: center;
-      gap: 4px;
-      transition: transform 0.2s, background 0.2s;
-      min-width: 68px;
+      justify-content: center;
+      gap: 7px;
+      transition: transform 0.15s, background 0.2s, border-color 0.2s;
     }
 
-    .floating-up-btn {
+    .bottom-scroll-btn {
       background: var(--accent-hover);
-      box-shadow: 0 8px 25px rgba(2, 132, 199, 0.55);
+      border-color: rgba(125, 211, 252, 0.45);
     }
 
-    .floating-up-btn:hover {
+    .bottom-scroll-btn:hover {
       background: #0369a1;
-      transform: scale(1.05);
     }
 
-    .floating-up-btn:active {
-      transform: scale(0.96);
+    .bottom-scroll-btn:active,
+    .bottom-stop-btn:active {
+      transform: scale(0.98);
     }
 
-    .floating-stop-btn {
+    .bottom-stop-btn {
       background: var(--danger);
-      box-shadow: 0 8px 25px rgba(220, 38, 38, 0.55);
+      border-color: rgba(254, 202, 202, 0.4);
     }
 
-    .floating-stop-btn:hover {
+    .bottom-stop-btn:hover {
       background: #b91c1c;
-      transform: scale(1.05);
-    }
-
-    .floating-stop-btn:active {
-      transform: scale(0.96);
     }
 
     /* ==========================================
@@ -245,6 +259,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 10px;
       cursor: pointer;
       box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
       transition: 0.2s;
@@ -276,6 +291,9 @@
     }
 
     .trigger-btn-text {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
       background: var(--accent);
       color: #ffffff;
       padding: 6px 12px;
@@ -533,14 +551,12 @@
     .btn-mini-audio {
       display: inline-flex;
       align-items: center;
-      gap: 4px;
+      justify-content: center;
       background: var(--surface-accent);
       color: var(--accent-hover);
       border: 1px solid var(--accent-border);
-      padding: 5px 10px;
+      padding: 6px 10px;
       border-radius: 8px;
-      font-size: 0.8rem;
-      font-weight: 800;
       cursor: pointer;
       transition: 0.2s;
       flex-shrink: 0;
@@ -780,9 +796,10 @@
       border: none;
       border-left: 1px solid var(--border-light);
       padding: 0 14px;
-      font-size: 1rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       cursor: pointer;
-      font-weight: 800;
       transition: 0.2s;
     }
 
@@ -829,21 +846,33 @@
     .hidden {
       display: none !important;
     }
+
+    @media (max-width: 520px) {
+      .mode-btn {
+        font-size: 0.86rem;
+        padding: 9px 8px;
+      }
+
+      .quiz-card {
+        padding: 18px 14px;
+      }
+
+      .quiz-sentence {
+        font-size: 1.25rem;
+      }
+
+      .quiz-opt {
+        font-size: 1.02rem;
+        padding: 10px;
+      }
+
+      .trigger-current {
+        font-size: 0.95rem;
+      }
+    }
   </style>
 </head>
 <body>
-
-<!-- ПЛАВАЮЩИЕ КНОПКИ СБОКУ ЭКРАНА: ВНИЗ / НАВЕРХ + СТОП ЗВУК -->
-<div class="floating-side-controls">
-  <button class="floating-up-btn" id="scroll-toggle-btn" onclick="toggleScrollPosition()" title="Перейти вниз / наверх страницы">
-    <span id="scroll-toggle-icon">⬇</span>
-    <span id="scroll-toggle-text">Вниз</span>
-  </button>
-  <button class="floating-stop-btn" onclick="stopAudio()" title="Остановить звук">
-    <span>⏹</span>
-    <span>Стоп</span>
-  </button>
-</div>
 
 <div class="container">
 
@@ -851,7 +880,7 @@
   <div class="frozen-top-panel" id="frozen-top-panel">
     <header>
       <div class="header-top">
-        <h1>⚡ Phrasal Verbs Hack</h1>
+        <h1>Phrasal Verbs Hack</h1>
         <div class="speed-controls">
           <span>Скорость:</span>
           <button class="btn-small" id="speed-slow" onclick="setSpeed(0.8)">0.8x</button>
@@ -871,19 +900,24 @@
     </header>
 
     <div class="mode-tabs">
-      <button class="mode-btn active" id="tab-learn" onclick="switchMode('learn')">🧠 Шаг 1: Ассоциации и База</button>
-      <button class="mode-btn" id="tab-quiz" onclick="switchMode('quiz')">🎯 Шаг 2: Тренажер (Экзамен)</button>
+      <button class="mode-btn active" id="tab-learn" onclick="switchMode('learn')">Шаг 1: Ассоциации и База</button>
+      <button class="mode-btn" id="tab-quiz" onclick="switchMode('quiz')">Шаг 2: Тренажер (Экзамен)</button>
     </div>
 
     <div class="verb-selector-wrap" id="verb-selector-wrap">
       <button class="verb-dropdown-trigger" onclick="toggleVerbDropdown()">
         <div class="trigger-left">
           <div>
-            <span class="trigger-label">📌 Выбранный глагол (по алфавиту A–Z):</span>
-            <div class="trigger-current" id="dropdown-current-title">🔔 CALL — Звонить / Звать</div>
+            <span class="trigger-label">Выбранный глагол (по алфавиту A–Z):</span>
+            <div class="trigger-current" id="dropdown-current-title">CALL — Звонить / Звать</div>
           </div>
         </div>
-        <span class="trigger-btn-text" id="dropdown-arrow">Выбрать глагол ▼</span>
+        <span class="trigger-btn-text" id="dropdown-arrow">
+          <span id="dropdown-arrow-text">Выбрать глагол</span>
+          <span id="dropdown-arrow-icon" class="btn-icon-inline">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </span>
+        </span>
       </button>
 
       <div class="verb-dropdown-menu hidden" id="verb-dropdown-menu"></div>
@@ -901,8 +935,8 @@
       <div class="quiz-topbar">
         <div class="quiz-prompt" id="q-counter">Вопрос 1</div>
         <div class="quiz-score">
-          <span class="score-badge score-ok">✅ Правильно: <span id="score-correct">0</span></span>
-          <span class="score-badge score-err">❌ Неправильно: <span id="score-wrong">0</span></span>
+          <span class="score-badge score-ok">Правильно: <span id="score-correct">0</span></span>
+          <span class="score-badge score-err">Неправильно: <span id="score-wrong">0</span></span>
         </div>
       </div>
 
@@ -917,37 +951,69 @@
       <div class="quiz-options" id="q-options"></div>
 
       <div class="quiz-audio-actions">
-        <button class="btn-audio secondary" id="btn-quiz-question" onclick="playQuizOnlyQuestion(this)">🔊 Озвучить вопрос</button>
-        <button class="btn-audio secondary" id="btn-quiz-hint" onclick="playQuizOnlyHint(this)">🔊 Озвучить подсказку</button>
-        <button class="btn-audio secondary" id="btn-quiz-opts" onclick="playQuizOnlyOptions(this)">🔊 Озвучить только ответы</button>
-        <button class="btn-audio secondary" id="btn-quiz-all" onclick="playQuizEverything(this)">🎧 Озвучить всё</button>
+        <button class="btn-audio secondary" id="btn-quiz-question" onclick="playQuizOnlyQuestion(this)">Озвучить вопрос</button>
+        <button class="btn-audio secondary" id="btn-quiz-opts" onclick="playQuizOnlyOptions(this)">Озвучить ответы</button>
+        <button class="btn-audio secondary" id="btn-quiz-all" onclick="playQuizEverything(this)">Озвучить всё</button>
       </div>
 
       <div class="quiz-nav-actions">
-        <button class="btn-audio nav-btn" id="q-prev" onclick="prevQuestion()">⬅ Назад</button>
-        <button class="btn-audio" id="q-next" onclick="nextQuestion()">Дальше ➔</button>
+        <button class="btn-audio nav-btn" id="q-prev" onclick="prevQuestion()">
+          <span class="btn-icon-inline">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+          </span>
+          <span>Назад</span>
+        </button>
+        <button class="btn-audio" id="q-next" onclick="nextQuestion()">
+          <span>Дальше</span>
+          <span class="btn-icon-inline">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+          </span>
+        </button>
       </div>
     </div>
   </div>
 </div>
 
+<!-- НИЖНЯЯ ПАНЕЛЬ УПРАВЛЕНИЯ: ВНИЗ / НАВЕРХ + ОСТАНОВИТЬ ЗВУК -->
+<div class="bottom-control-bar">
+  <div class="bottom-control-inner" id="bottom-control-inner">
+    <button class="bottom-scroll-btn" id="scroll-toggle-btn" onclick="toggleScrollPosition()" title="Перейти вниз / наверх страницы">
+      <span id="scroll-toggle-icon" class="btn-icon-inline">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"></line><polyline points="19 12 12 19 5 12"></polyline></svg>
+      </span>
+      <span id="scroll-toggle-text">Вниз</span>
+    </button>
+    <button class="bottom-stop-btn" onclick="stopAudio()" title="Остановить звук">
+      Остановить звук
+    </button>
+  </div>
+</div>
+
 <script>
+  const SPEAKER_SVG = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg>`;
+  const ARROW_DOWN_SVG = `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"></line><polyline points="19 12 12 19 5 12"></polyline></svg>`;
+  const ARROW_UP_SVG = `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="19" x2="12" y2="5"></line><polyline points="5 12 12 5 19 12"></polyline></svg>`;
+  const CHEVRON_DOWN_SVG = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>`;
+  const CHEVRON_UP_SVG = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="18 15 12 9 6 15"></polyline></svg>`;
+
+  function setDropdownIndicator(isOpen) {
+    const textEl = document.getElementById("dropdown-arrow-text");
+    const iconEl = document.getElementById("dropdown-arrow-icon");
+    if (textEl) textEl.textContent = isOpen ? "Закрыть" : "Выбрать глагол";
+    if (iconEl) iconEl.innerHTML = isOpen ? CHEVRON_UP_SVG : CHEVRON_DOWN_SVG;
+  }
+
   // ==========================================
   // КНОПКА ПРЫЖКА ВВЕРХ / ВНИЗ БЕЗ ПРОКРУЧИВАНИЯ
   // ==========================================
   function updateScrollToggleUI() {
     const btnIcon = document.getElementById("scroll-toggle-icon");
     const btnText = document.getElementById("scroll-toggle-text");
-    if (!btnIcon || !btnText) return;
+    if (!btnText || !btnIcon) return;
 
     const scrolledDown = window.scrollY > 180;
-    if (scrolledDown) {
-      btnIcon.textContent = "⬆";
-      btnText.textContent = "Наверх";
-    } else {
-      btnIcon.textContent = "⬇";
-      btnText.textContent = "Вниз";
-    }
+    btnIcon.innerHTML = scrolledDown ? ARROW_UP_SVG : ARROW_DOWN_SVG;
+    btnText.textContent = scrolledDown ? "Наверх" : "Вниз";
   }
 
   function toggleScrollPosition() {
@@ -976,7 +1042,6 @@
     {
       base: "CALL",
       meaning: "Звонить / Звать",
-      icon: "🔔",
       baseMnemonic: "Звучит как КОЛокол. Представь огромный медный КОЛокол, в который звонят, чтобы всех созвать.",
       items: [
         {
@@ -1036,7 +1101,6 @@
     {
       base: "GIVE",
       meaning: "Давать",
-      icon: "🐶",
       baseMnemonic: "Похоже по звучанию на собачье ГАВ-ГАВ! (ГИВ — ГАВ). Представь радостного пса, который громко лает ГАВ-ГАВ!, когда хозяин ДАЁТ ему вкусную вкусняшку.",
       items: [
         {
@@ -1109,7 +1173,6 @@
     {
       base: "LOOK",
       meaning: "Смотреть",
-      icon: "🧅",
       baseMnemonic: "Звучит один в один как обычный лук. Представь огромную луковицу с большими глазами и биноклем, которая внимательно СМОТРИТ на тебя.",
       items: [
         {
@@ -1182,7 +1245,6 @@
     {
       base: "GET",
       meaning: "Получать / Становиться / Добираться",
-      icon: "⚡",
       baseMnemonic: "Звучит как ГЕТры. Представь яркие реактивные ГЕТры на ногах: как только ты их надеваешь, ты сразу ПОЛУЧАЕШЬ суперскорость и легко ДОБИРАЕШЬСЯ куда угодно.",
       items: [
         {
@@ -1268,7 +1330,6 @@
     {
       base: "GO",
       meaning: "Идти / Ехать / Двигаться",
-      icon: "🏎️",
       baseMnemonic: "Звучит как гонщик ГОша или призыв ГОУ!. Представь неугомонного гонщика ГОшу, который всегда куда-то ИДЁТ или мчится вперёд.",
       items: [
         {
@@ -1341,7 +1402,6 @@
     {
       base: "PUT",
       meaning: "Класть / Ставить / Помещать",
-      icon: "🎒",
       baseMnemonic: "Звучит как путь. Представь, как ты положил в сумку еду на весь день и начал свой путь по заранее намеченному маршруту, ПОМЕЩАЯ рюкзак на плечи.",
       items: [
         {
@@ -1414,7 +1474,6 @@
     {
       base: "TAKE",
       meaning: "Брать / Забирать",
-      icon: "🥩",
       baseMnemonic: "Звучит как стейк. Представь сочный аппетитный стейк, который ты БЕРЁШЬ вилкой с раскалённого гриля и перекладываешь на тарелку.",
       items: [
         {
@@ -1922,7 +1981,7 @@
   function toggleVerbDropdown() {
     const menu = document.getElementById("verb-dropdown-menu");
     const isHidden = menu.classList.toggle("hidden");
-    document.getElementById("dropdown-arrow").textContent = isHidden ? "Выбрать глагол ▼" : "Закрыть ▲";
+    setDropdownIndicator(!isHidden);
   }
 
   document.addEventListener("click", (e) => {
@@ -1930,7 +1989,7 @@
     const menu = document.getElementById("verb-dropdown-menu");
     if (wrap && menu && !wrap.contains(e.target)) {
       menu.classList.add("hidden");
-      document.getElementById("dropdown-arrow").textContent = "Выбрать глагол ▼";
+      setDropdownIndicator(false);
     }
   });
 
@@ -1940,17 +1999,17 @@
     const totalCount = getAllItems().length;
 
     if (currentFilter === "ALL") {
-      currentTitle.textContent = `🔥 Все глаголы сразу (${totalCount})`;
+      currentTitle.textContent = `Все глаголы сразу (${totalCount})`;
     } else {
       const activeGroup = VERB_DB.find(g => g.base === currentFilter);
       if (activeGroup) {
-        currentTitle.textContent = `${activeGroup.icon} ${activeGroup.base} — ${activeGroup.meaning} (${activeGroup.items.length})`;
+        currentTitle.textContent = `${activeGroup.base} — ${activeGroup.meaning} (${activeGroup.items.length})`;
       }
     }
 
     const allBtnHTML = `
       <button class="dropdown-item ${currentFilter === 'ALL' ? 'active' : ''}" onclick="setFilter('ALL')">
-        <span>🔥 <b>Все глаголы сразу</b></span>
+        <span><b>Все глаголы сразу</b></span>
         <span class="dropdown-count">${totalCount} шт.</span>
       </button>
     `;
@@ -1959,7 +2018,7 @@
       const active = currentFilter === g.base ? "active" : "";
       return `
         <button class="dropdown-item ${active}" onclick="setFilter('${g.base}')">
-          <span>${g.icon} <b>${g.base}</b> — ${g.meaning}</span>
+          <span><b>${g.base}</b> — ${g.meaning}</span>
           <span class="dropdown-count">${g.items.length}</span>
         </button>
       `;
@@ -1972,7 +2031,7 @@
     stopAudio();
     currentFilter = filter;
     document.getElementById("verb-dropdown-menu").classList.add("hidden");
-    document.getElementById("dropdown-arrow").textContent = "Выбрать глагол ▼";
+    setDropdownIndicator(false);
     renderDropdownMenu();
     renderCards();
     window.scrollTo({ top: 0, behavior: "smooth" });
@@ -1989,12 +2048,12 @@
           <div class="hero-badge">Главный образ базового глагола</div>
           <div class="base-header">
             <div>
-              <span class="base-title">${group.icon} ${group.base}</span><span class="base-sub">— ${group.meaning}</span>
+              <span class="base-title">${group.base}</span><span class="base-sub">— ${group.meaning}</span>
             </div>
-            <button class="btn-audio" onclick="playBaseHero(this, '${group.base}')">🔊 Озвучить образ</button>
+            <button class="btn-audio" onclick="playBaseHero(this, '${group.base}')">Озвучить образ</button>
           </div>
           <div class="base-mnemonic">
-            💡 <b>Ассоциация на сам глагол:</b> ${group.baseMnemonic}
+            <b>Ассоциация на сам глагол:</b> ${group.baseMnemonic}
           </div>
         </div>
       `;
@@ -2008,10 +2067,10 @@
               <div class="memory-wrap">
                 <div class="memory-switch">
                   <button class="mem-btn ${!isLearned ? 'not-learned-active' : ''}" onclick="setLearnedStatus('${item.id}', false)">
-                    🤔 Не помню
+                    Не помню
                   </button>
                   <button class="mem-btn ${isLearned ? 'learned-active' : ''}" onclick="setLearnedStatus('${item.id}', true)">
-                    ✅ Помню
+                    Помню
                   </button>
                 </div>
               </div>
@@ -2020,7 +2079,7 @@
             <div class="step-box">
               <div class="step-header">
                 <span class="step-label accent">1. Логика частицы</span>
-                <button class="btn-mini-audio" onclick="playPartLogic(this, '${item.id}')">🔊 Частица</button>
+                <button class="btn-mini-audio" onclick="playPartLogic(this, '${item.id}')" title="Озвучить логику частицы" aria-label="Озвучить логику частицы">${SPEAKER_SVG}</button>
               </div>
               <div class="pv-prep-text">${item.prepLogic}</div>
             </div>
@@ -2028,7 +2087,7 @@
             <div class="step-box">
               <div class="step-header">
                 <span class="step-label accent">2. Значение</span>
-                <button class="btn-mini-audio" onclick="playPartMeaning(this, '${item.id}')">🔊 Значение</button>
+                <button class="btn-mini-audio" onclick="playPartMeaning(this, '${item.id}')" title="Озвучить значение" aria-label="Озвучить значение">${SPEAKER_SVG}</button>
               </div>
               <div class="pv-meaning">${item.meaning}</div>
             </div>
@@ -2036,7 +2095,7 @@
             <div class="step-box warn-box">
               <div class="step-header">
                 <span class="step-label warn">3. Сюжет-ассоциация</span>
-                <button class="btn-mini-audio" onclick="playPartMnemonic(this, '${item.id}')">🔊 Сюжет</button>
+                <button class="btn-mini-audio" onclick="playPartMnemonic(this, '${item.id}')" title="Озвучить сюжет-ассоциацию" aria-label="Озвучить сюжет-ассоциацию">${SPEAKER_SVG}</button>
               </div>
               <div>${item.mnemonic}</div>
             </div>
@@ -2044,7 +2103,7 @@
             <div class="step-box example-step">
               <div class="step-header">
                 <span class="step-label">4. Пример и перевод</span>
-                <button class="btn-mini-audio" onclick="playPartExample(this, '${item.id}')">🔊 Пример</button>
+                <button class="btn-mini-audio" onclick="playPartExample(this, '${item.id}')" title="Озвучить пример и перевод" aria-label="Озвучить пример и перевод">${SPEAKER_SVG}</button>
               </div>
               <div class="ex-en">${item.en}</div>
               <div class="ex-ru">${item.ru}</div>
@@ -2052,10 +2111,10 @@
 
             <div class="card-actions">
               <button class="btn-audio" onclick="playEnglishOnly(this, '${item.pv.replace(/'/g, "\\'")}', '${item.en.replace(/'/g, "\\'")}')">
-                🔊 Произношение
+                Произношение
               </button>
               <button class="btn-audio secondary" onclick="playFullCard(this, '${item.id}')">
-                🎧 Озвучить всё
+                Озвучить всё
               </button>
             </div>
           </div>
@@ -2078,13 +2137,18 @@
 
   function switchMode(mode) {
     stopAudio();
-    document.getElementById("tab-learn").classList.toggle("active", mode === "learn");
-    document.getElementById("tab-quiz").classList.toggle("active", mode === "quiz");
-    document.getElementById("learn-section").classList.toggle("hidden", mode !== "learn");
-    document.getElementById("quiz-section").classList.toggle("hidden", mode !== "quiz");
-    document.getElementById("verb-selector-wrap").classList.toggle("hidden", mode !== "learn");
+    const isQuiz = (mode === "quiz");
+    document.getElementById("tab-learn").classList.toggle("active", !isQuiz);
+    document.getElementById("tab-quiz").classList.toggle("active", isQuiz);
+    document.getElementById("learn-section").classList.toggle("hidden", isQuiz);
+    document.getElementById("quiz-section").classList.toggle("hidden", !isQuiz);
+    document.getElementById("verb-selector-wrap").classList.toggle("hidden", isQuiz);
 
-    if (mode === "quiz") startQuiz();
+    // Во вкладке теста скрываем «Вниз / Наверх» и растягиваем «Остановить звук» на всю ширину
+    document.getElementById("scroll-toggle-btn").classList.toggle("hidden", isQuiz);
+    document.getElementById("bottom-control-inner").classList.toggle("single-btn", isQuiz);
+
+    if (isQuiz) startQuiz();
     setTimeout(updateScrollToggleUI, 50);
   }
 
@@ -2138,8 +2202,8 @@
       pTrans.textContent = `${item.quizRu} (${item.meaning})`;
       pHint.innerHTML = `
         <div class="step-header">
-          <span class="step-label warn">💡 Подсказка-образ</span>
-          <button class="btn-mini-audio" type="button">🔊 Озвучить</button>
+          <span class="step-label warn">Подсказка-образ</span>
+          <button class="btn-mini-audio" type="button">${SPEAKER_SVG}</button>
         </div>
         <div>${item.mnemonic.replace(/\s*\([a-zA-Z]+\)/g, "")}</div>
       `;
@@ -2228,8 +2292,8 @@
     document.getElementById("q-translation").textContent = `${item.quizRu} (${item.meaning})`;
     document.getElementById("q-hint").innerHTML = `
       <div class="step-header">
-        <span class="step-label warn">💡 Подсказка-образ</span>
-        <button class="btn-mini-audio" onclick="playQuizOnlyHint(this)">🔊 Озвучить</button>
+        <span class="step-label warn">Подсказка-образ</span>
+        <button class="btn-mini-audio" onclick="playQuizOnlyHint(this)" title="Озвучить подсказку" aria-label="Озвучить подсказку">${SPEAKER_SVG}</button>
       </div>
       <div>${item.mnemonic.replace(/\s*\([a-zA-Z]+\)/g, "")}</div>
     `;
@@ -2257,7 +2321,7 @@
             <span>${opt}</span>
             ${choiceBadge}
           </button>
-          <button class="quiz-opt-speaker" onclick="playSingleOption(this, '${opt}')" title="Озвучить этот ответ">🔊</button>
+          <button class="quiz-opt-speaker" onclick="playSingleOption(this, '${opt}')" title="Озвучить этот ответ" aria-label="Озвучить вариант ${opt}">${SPEAKER_SVG}</button>
         </div>
       `;
     }).join("");
