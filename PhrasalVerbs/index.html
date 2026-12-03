@@ -611,6 +611,7 @@
 
     /* Тренажер (Экзамен) */
     .quiz-card {
+      position: relative;
       background: var(--surface-light);
       border-radius: 18px;
       padding: 24px;
@@ -657,6 +658,15 @@
       color: var(--danger);
     }
 
+    /* Фиксированная по самому длинному вопросу зона, чтобы кнопки не прыгали */
+    .quiz-question-area {
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      min-height: 280px;
+      margin-bottom: 0;
+    }
+
     .quiz-sentence {
       font-size: 1.45rem;
       font-weight: 900;
@@ -693,17 +703,26 @@
       font-size: 1.05rem;
       font-weight: 700;
       color: var(--accent-hover);
-      margin-bottom: 16px;
+      margin-bottom: 0;
+    }
+
+    /* Центрирует оранжевую подсказку ровно посередине между вопросом и ответами */
+    .quiz-hint-slot {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      padding: 16px 0;
     }
 
     .quiz-hint {
+      width: 100%;
       background: var(--surface-warn);
       border: 1px solid #fde68a;
       color: var(--text-main);
       padding: 12px 14px;
       border-radius: 12px;
       font-size: 0.95rem;
-      margin-bottom: 20px;
+      margin: 0;
       text-align: left;
     }
 
@@ -717,6 +736,7 @@
     .quiz-opt-wrap {
       display: flex;
       align-items: stretch;
+      min-height: 58px;
       background: var(--surface-soft);
       border: 2px solid var(--border-light);
       border-radius: 14px;
@@ -733,7 +753,7 @@
       background: transparent;
       border: none;
       color: var(--text-main);
-      padding: 14px 12px;
+      padding: 12px 12px;
       font-size: 1.15rem;
       font-weight: 800;
       cursor: pointer;
@@ -877,7 +897,7 @@
 
   <!-- РЕЖИМ ТРЕНАЖЕРА -->
   <div id="quiz-section" class="hidden">
-    <div class="quiz-card">
+    <div class="quiz-card" id="quiz-card">
       <div class="quiz-topbar">
         <div class="quiz-prompt" id="q-counter">Вопрос 1</div>
         <div class="quiz-score">
@@ -885,9 +905,15 @@
           <span class="score-badge score-err">❌ Неправильно: <span id="score-wrong">0</span></span>
         </div>
       </div>
-      <div class="quiz-sentence" id="q-sentence"></div>
-      <div class="quiz-translation" id="q-translation"></div>
-      <div class="quiz-hint" id="q-hint"></div>
+
+      <div class="quiz-question-area" id="q-question-area">
+        <div class="quiz-sentence" id="q-sentence"></div>
+        <div class="quiz-translation" id="q-translation"></div>
+        <div class="quiz-hint-slot">
+          <div class="quiz-hint" id="q-hint"></div>
+        </div>
+      </div>
+
       <div class="quiz-options" id="q-options"></div>
 
       <div class="quiz-audio-actions">
@@ -938,7 +964,10 @@
   }
 
   window.addEventListener("scroll", updateScrollToggleUI, { passive: true });
-  window.addEventListener("resize", updateScrollToggleUI, { passive: true });
+  window.addEventListener("resize", () => {
+    updateScrollToggleUI();
+    syncQuizQuestionAreaHeight();
+  }, { passive: true });
 
   // ==========================================
   // БАЗА ДАННЫХ ФРАЗОВЫХ ГЛАГОЛОВ
@@ -968,7 +997,7 @@
           pv: "Call for",
           prep: "for",
           prepLogic: "FOR = для (цель, повод)",
-          prepLogicRu: "для, цель или повод",
+          prepLogicRu: "для. цель или повод",
           meaning: "Требовать чего-то / Заслуживать",
           mnemonic: "В колокол бьют специально ДЛЯ (for) важного повода — сама ситуация торжественно требует этого звона!",
           en: "This calls for a celebration!",
@@ -994,7 +1023,7 @@
           pv: "Call on",
           prep: "on",
           prepLogic: "ON = на (направленность на человека)",
-          prepLogicRu: "на, направленность на человека",
+          prepLogicRu: "на\u0301. направленность на человека",
           meaning: "Вызывать (отвечать) / Заходить в гости",
           mnemonic: "Ты направляешь гул колокола прямо НА (on) конкретного ученика в классе, вызывая его к доске.",
           en: "The teacher called on me first.",
@@ -1033,7 +1062,7 @@
           mnemonic: "Собака стащила на прогулке чужой мячик и лает ГАВ!, а хозяин забирает его и возвращает НАЗАД (back) владельцу.",
           en: "Give it back to me right now.",
           ru: "Верни мне это прямо сейчас.",
-          quizEn: "Don't forget to give back the keys tomorrow.",
+          quizEn: "Don't forget to give the keys back tomorrow.",
           quizRu: "Не забудь вернуть ключи завтра."
         },
         {
@@ -1041,7 +1070,7 @@
           pv: "Give in",
           prep: "in",
           prepLogic: "IN = внутрь (прогиб под давлением)",
-          prepLogicRu: "внутрь, прогиб под давлением",
+          prepLogicRu: "внутрь. прогиб под давлением",
           meaning: "Уступать в споре / Соглашаться после уговоров",
           mnemonic: "Собака сидит у стола и настойчиво лает ГАВ-ГАВ!, выпрашивая вкусняшку. Хозяин не выдерживает ВНУТРИ (in) себя, уступает её уговорам и даёт кусочек: Ладно, уговорила!",
           en: "Okay, I give in, let's go.",
@@ -1101,7 +1130,7 @@
           pv: "Look for",
           prep: "for",
           prepLogic: "FOR = для (цель поиска)",
-          prepLogicRu: "для, цель поиска",
+          prepLogicRu: "для. цель поиска",
           meaning: "Искать что-то",
           mnemonic: "Ты потерял луковицу ДЛЯ (for) супа и теперь заглядываешь под каждый шкаф в её поисках.",
           en: "What are you looking for?",
@@ -1127,7 +1156,7 @@
           pv: "Look out",
           prep: "out",
           prepLogic: "OUT = наружу (выглянуть из укрытия)",
-          prepLogicRu: "наружу, выглянуть из укрытия",
+          prepLogicRu: "наружу. выглянуть из укрытия",
           meaning: "Остерегаться / Берегись, осторожно!",
           mnemonic: "Ты высовываешься НАРУЖУ (out) из окна, а прямо на тебя летит гигантская луковица — Берегись, осторожно!",
           en: "Look out! That car is moving fast!",
@@ -1252,8 +1281,8 @@
           mnemonic: "Гонщик Гоша машет рукой и уезжает далеко ПРОЧЬ (away) за горизонт.",
           en: "Please don't go away, stay here.",
           ru: "Пожалуйста, не уходи, останься здесь.",
-          quizEn: "The rain finally went away in the afternoon.",
-          quizRu: "Днём дождь наконец ушёл (прекратился)."
+          quizEn: "They went away on vacation for two weeks.",
+          quizRu: "Они уехали в отпуск на две недели."
         },
         {
           id: "go_back",
@@ -1313,7 +1342,7 @@
       base: "PUT",
       meaning: "Класть / Ставить / Помещать",
       icon: "🎒",
-      baseMnemonic: "Звучит как путь. Представь, как ты положил в сумку еду на весь день и начал свой путь по заранее намеченному маршруту, КЛАДЯ и СТАВЯ рюкзак на плечи.",
+      baseMnemonic: "Звучит как путь. Представь, как ты положил в сумку еду на весь день и начал свой путь по заранее намеченному маршруту, ПОМЕЩАЯ рюкзак на плечи.",
       items: [
         {
           id: "put_away",
@@ -1349,8 +1378,8 @@
           prepLogicRu: "отодвинуть прочь по времени",
           meaning: "Откладывать на потом",
           mnemonic: "Глядя на тяжёлый маршрут предстоящего пути, ты ленишься выходить и откладываешь выход ПРОЧЬ (off) на следующий день.",
-          en: "Never put off until tomorrow what you can do today.",
-          ru: "Никогда не откладывай на завтра то, что можешь сделать сегодня.",
+          en: "Don't put off this call until tomorrow.",
+          ru: "Не откладывай этот звонок на завтра.",
           quizEn: "They decided to put off the trip until Friday.",
           quizRu: "Они решили отложить поездку до пятницы."
         },
@@ -1473,7 +1502,10 @@
       .replace(/\s*\([^)]*\)/g, " ")
       .replace(/[()]/g, " ")
       .replace(/[«»""„“]/g, "")
-      .replace(/\.+/g, " ")
+      .replace(/\s+([.,!?;:])/g, "$1")
+      .replace(/\.{2,}/g, ".")
+      .replace(/([!?])\.+/g, "$1")
+      .replace(/([!?]),/g, ",")
       .replace(/\s+/g, " ")
       .trim();
   }
@@ -1483,12 +1515,15 @@
     return cleanSpeechText(text)
       .toLowerCase()
       .replace(/берегись,\s*осторожно/gi, "берегись осторожно")
+      .replace(/гетр/gi, "ге\u0301ттр")
+      .replace(/ладишь/gi, "ла\u0301дишь")
+      .replace(/ладим/gi, "ла\u0301дим")
+      .replace(/ладят/gi, "ла\u0301дят")
+      .replace(/ладить/gi, "ла\u0301дить")
       .replace(/жарился/gi, "жа\u0301рился")
-      .replace(/стейков/gi, "стэ\u0301йков")
+      .replace(/стейков/gi, "стэ\u0301йкав")
       .replace(/стейк/gi, "стэ\u0301йк")
       .replace(/ленишься/gi, "ле\u0301нишься")
-      .replace(/на завтра то,/gi, "на за\u0301втра то\u0301 —")
-      .replace(/на завтра то\b/gi, "на за\u0301втра то\u0301")
       .replace(/пробегает/gi, "пробега\u0301ет")
       .replace(/несешь/gi, "несёшь")
       .replace(/бьешь/gi, "бьёшь")
@@ -1532,52 +1567,13 @@
       .replace(/пуд/gi, "пуд");
   }
 
-  // Разбивка русского текста на сегменты с правильными паузами (по точкам и перед «Представь»)
+  // Плавная озвучка русских ассоциаций одним сегментом с естественными паузами по знакам препинания
   function buildRussianMnemonicSegments(prefix, text, finalPause = 20) {
     if (!text) return [];
-    let normalized = text
-      .replace(/\s*\([^)]*\)/g, " ")
-      .replace(/[()]/g, " ")
-      .replace(/[«»""„“]/g, "")
-      .replace(/\s+/g, " ")
-      .trim();
-
-    if (prefix) {
-      normalized = prefix + " " + normalized;
-    }
-
-    // Специальная разбивка для "Представь, что..." (короткая пауза перед "что" и полноценная после точки)
-    normalized = normalized.replace(/Представь,\s*что\s+/gi, "Представь||140||что ");
-
-    // Разбиваем по точкам, восклицательным и вопросительным знакам
-    const rawParts = normalized.split(/([.!?]+)\s*/);
-    const sentences = [];
-    for (let i = 0; i < rawParts.length; i += 2) {
-      const chunk = (rawParts[i] || "").trim();
-      if (chunk) {
-        sentences.push(chunk);
-      }
-    }
-
-    const result = [];
-    sentences.forEach((sent, idx) => {
-      const isLastSentence = idx === sentences.length - 1;
-      const sentencePause = isLastSentence ? finalPause : 480;
-
-      if (sent.includes("||140||")) {
-        const subParts = sent.split("||140||");
-        if (subParts[0].trim()) {
-          result.push({ text: subParts[0].trim(), lang: "ru-RU", pause: 140 });
-        }
-        if (subParts[1] && subParts[1].trim()) {
-          result.push({ text: subParts[1].trim(), lang: "ru-RU", pause: sentencePause });
-        }
-      } else {
-        result.push({ text: sent, lang: "ru-RU", pause: sentencePause });
-      }
-    });
-
-    return result;
+    const cleaned = cleanSpeechText(text);
+    if (!cleaned) return [];
+    const fullText = prefix ? `${prefix} ${cleaned}` : cleaned;
+    return [{ text: fullText, lang: "ru-RU", pause: finalPause }];
   }
 
   // ==========================================
@@ -2097,6 +2093,66 @@
     document.getElementById("score-wrong").textContent = scoreWrong;
   }
 
+  // Автоматический расчёт фиксированной высоты блока вопроса по самому длинному вопросу
+  function syncQuizQuestionAreaHeight() {
+    const quizSection = document.getElementById("quiz-section");
+    const quizCard = document.getElementById("quiz-card");
+    const qArea = document.getElementById("q-question-area");
+    if (!quizSection || quizSection.classList.contains("hidden") || !quizCard || !qArea || !quizItems.length) {
+      return;
+    }
+
+    const areaWidth = qArea.offsetWidth;
+    if (!areaWidth) return;
+
+    const probe = document.createElement("div");
+    probe.className = "quiz-question-area";
+    probe.style.position = "absolute";
+    probe.style.visibility = "hidden";
+    probe.style.pointerEvents = "none";
+    probe.style.left = "-9999px";
+    probe.style.top = "0";
+    probe.style.width = `${areaWidth}px`;
+    probe.style.minHeight = "0";
+    probe.style.height = "auto";
+    probe.style.marginBottom = "0";
+    probe.innerHTML = `
+      <div class="quiz-sentence"></div>
+      <div class="quiz-translation"></div>
+      <div class="quiz-hint-slot">
+        <div class="quiz-hint"></div>
+      </div>
+    `;
+
+    quizCard.appendChild(probe);
+
+    const pSentence = probe.querySelector(".quiz-sentence");
+    const pTrans = probe.querySelector(".quiz-translation");
+    const pHint = probe.querySelector(".quiz-hint");
+
+    let maxH = 0;
+    for (const item of quizItems) {
+      // Учитываем максимальную ширину строки (если показаны и ошибочный, и правильный ответы)
+      const worstCaseItem = { ...item, selectedAnswer: "forward" };
+      pSentence.innerHTML = getHighlightedSentenceHTML(worstCaseItem);
+      pTrans.textContent = `${item.quizRu} (${item.meaning})`;
+      pHint.innerHTML = `
+        <div class="step-header">
+          <span class="step-label warn">💡 Подсказка-образ</span>
+          <button class="btn-mini-audio" type="button">🔊 Озвучить</button>
+        </div>
+        <div>${item.mnemonic.replace(/\s*\([a-zA-Z]+\)/g, "")}</div>
+      `;
+      const h = probe.offsetHeight;
+      if (h > maxH) maxH = h;
+    }
+
+    quizCard.removeChild(probe);
+    if (maxH > 0) {
+      qArea.style.minHeight = `${Math.ceil(maxH)}px`;
+    }
+  }
+
   function startQuiz() {
     const allPreps = [...new Set(getAllItems().map(i => i.prep))];
     quizItems = [...getAllItems()].sort(() => Math.random() - 0.5).map(item => {
@@ -2113,6 +2169,8 @@
     scoreWrong = 0;
     updateQuizScoreUI();
     renderQuestion();
+    syncQuizQuestionAreaHeight();
+    requestAnimationFrame(syncQuizQuestionAreaHeight);
   }
 
   function getHighlightedSentenceHTML(item) {
